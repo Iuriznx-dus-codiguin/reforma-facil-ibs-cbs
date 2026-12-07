@@ -10,7 +10,7 @@ import {
 } from "@/config/offer";
 import { useOfferPrice } from "@/hooks/useOffer";
 import { bonuses } from "./BonusStack";
-import { Countdown, UrgencyBadge } from "./Countdown";
+import { Countdown } from "./Countdown";
 import { CtaButton, Section } from "./CtaButton";
 import { ProductCollage } from "./Mockups";
 import { items } from "./WhatYouGet";
@@ -24,21 +24,15 @@ export function OfferBox() {
   return (
     <Section id="oferta" tone="navy" className="pt-0 sm:pt-0">
       <div className="mx-auto max-w-lg text-center">
-        {SHOW_COUNTDOWN && (
-          <div className="mb-8 space-y-4">
-            <UrgencyBadge />
-            <p className="font-display text-sm font-extrabold uppercase tracking-[0.2em] text-highlight">
-              Aproveite o preço de lançamento
-            </p>
-            <Countdown />
-          </div>
-        )}
+        {SHOW_COUNTDOWN && <Countdown className="mb-8" />}
         <div className="relative rounded-3xl border-2 border-highlight bg-card p-6 text-left text-card-foreground shadow-cta sm:p-8">
           <span className="absolute -top-4 left-1/2 -translate-x-1/2 rounded-full bg-highlight px-5 py-1.5 font-display text-xs font-extrabold uppercase text-navy">
             Oferta especial
           </span>
           <ProductCollage className="mb-6 mt-2" />
-          <p className="text-center text-sm font-semibold text-muted-foreground">Você recebe:</p>
+          <p className="text-center text-sm font-semibold text-muted-foreground">
+            Você recebe o kit completo:
+          </p>
           <ul className="mt-3 divide-y divide-border">
             {items.map(({ t }) => (
               <li key={t} className="flex gap-3 py-2.5 text-sm">

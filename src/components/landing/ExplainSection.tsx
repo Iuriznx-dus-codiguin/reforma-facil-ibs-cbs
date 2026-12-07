@@ -6,7 +6,7 @@ export function ExplainSection() {
     <Section tone="deep">
       <div className="mx-auto max-w-3xl text-center">
         <h2 className="text-2xl font-extrabold leading-tight sm:text-4xl">
-          A Calculadora Reforma Fácil para entender a <Hl>Reforma Tributária</Hl> sem dor de cabeça
+          O Kit Completo para entender a <Hl>Reforma Tributária</Hl> sem dor de cabeça
         </h2>
         <div className="mx-auto mt-8 w-full max-w-sm">
           <div className="rounded-t-xl border-4 border-slate-300 bg-navy p-2">

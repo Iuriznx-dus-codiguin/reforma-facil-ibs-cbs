@@ -1,32 +1,25 @@
 import { Timer } from "lucide-react";
-import { OLD_PRICE, SHOW_COUNTDOWN, SHOW_OLD_PRICE, brl, brl2 } from "@/config/offer";
+import { SHOW_COUNTDOWN } from "@/config/offer";
 import { pad } from "@/hooks/useCountdown";
-import { useOfferPrice } from "@/hooks/useOffer";
 import { useOfferTimer } from "@/hooks/useOfferTimer";
 
+/** Faixa vermelha fixa no topo, só com o cronômetro. */
 export function TopBar() {
   const { minutes, seconds, expired } = useOfferTimer();
-  const price = useOfferPrice();
+  if (!SHOW_COUNTDOWN) return null;
   return (
-    <div className="sticky top-0 z-40 bg-highlight text-navy">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-3 gap-y-1.5 px-3 py-2 text-center text-xs font-bold uppercase tracking-wide sm:text-sm">
-        <span>
-          Oferta de lançamento · {SHOW_OLD_PRICE && <s className="opacity-60">{brl(OLD_PRICE)}</s>}{" "}
-          <strong>{brl2(price)}</strong>
+    <div
+      className="sticky top-0 z-40 bg-red-600 text-white"
+      role="timer"
+      aria-label="Tempo restante da oferta"
+    >
+      <p className="flex items-center justify-center gap-2 px-3 py-1.5 text-center text-xs font-extrabold uppercase tracking-wide sm:text-sm">
+        <Timer className="size-4 shrink-0" aria-hidden />
+        {expired ? <>Última chance de comprar!</> : <>Oferta termina em</>}
+        <span className="font-mono text-sm tabular-nums tracking-wider sm:text-base">
+          {pad(minutes)}:{pad(seconds)}
         </span>
-        {SHOW_COUNTDOWN && (
-          <span
-            className="inline-flex items-center gap-1.5 rounded-full bg-red-600 px-3 py-1 font-mono text-white"
-            role="timer"
-            aria-label="Tempo restante da oferta"
-          >
-            <Timer className="size-3.5" aria-hidden />
-            {expired
-              ? "Última chance de comprar! 00:00"
-              : `Termina em ${pad(minutes)}:${pad(seconds)}`}
-          </span>
-        )}
-      </div>
+      </p>
     </div>
   );
 }

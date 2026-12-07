@@ -10,7 +10,7 @@ const cards = [
 export function ForWhom() {
   return (
     <Section>
-      <SectionTitle title={<>A Calculadora Reforma Fácil é para quem:</>} />
+      <SectionTitle title={<>O Kit Completo da Reforma Tributária é para quem:</>} />
       <ol className="grid gap-4 md:grid-cols-3">
         {cards.map((c, i) => (
           <li

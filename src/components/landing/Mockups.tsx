@@ -91,7 +91,7 @@ export function ProductCollage({ className }: { className?: string }) {
     return (
       <img
         src={PRODUCT_IMAGE_URL}
-        alt="Calculadora Reforma Fácil: planilha, calculadora online, manual e guias"
+        alt="Kit Completo Reforma Tributária 2027: planilha, calculadora online, manual e guias"
         className={cn("mx-auto w-full max-w-xl", className)}
       />
     );
@@ -99,7 +99,7 @@ export function ProductCollage({ className }: { className?: string }) {
     <div
       className={cn("relative mx-auto aspect-[16/11] w-full max-w-xl sm:aspect-[16/10]", className)}
       role="img"
-      aria-label="Calculadora Reforma Fácil: planilha, calculadora online, manual e guias"
+      aria-label="Kit Completo Reforma Tributária 2027: planilha, calculadora online, manual e guias"
     >
       <MiniSheet
         variant="grid"
@@ -117,9 +117,9 @@ export function ProductCollage({ className }: { className?: string }) {
       </div>
       <div className="absolute bottom-[4%] left-[8%] hidden w-[24%] sm:block rounded-md border border-highlight/40 bg-gradient-to-br from-navy to-navy-deep p-2 text-center shadow-soft">
         <p className="font-display text-[9px] font-extrabold leading-tight text-white">
-          CALCULADORA
+          KIT COMPLETO
           <br />
-          <span className="text-highlight">REFORMA FÁCIL</span>
+          <span className="text-highlight">REFORMA 2027</span>
         </p>
         <p className="mt-1 text-[7px] text-white/60">IBS e CBS</p>
       </div>

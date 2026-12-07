@@ -35,7 +35,7 @@ export function StickyCta() {
         onClick={() => trackCheckout("sticky")}
         className="flex min-h-12 w-full items-center justify-center rounded-full bg-cta px-6 py-3 text-center font-extrabold uppercase text-cta-foreground shadow-cta"
       >
-        Quero por {brl2(price)}
+        Quero o kit por {brl2(price)}
       </a>
     </div>
   );
