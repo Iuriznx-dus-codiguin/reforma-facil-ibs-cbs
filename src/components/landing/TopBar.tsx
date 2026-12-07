@@ -1,26 +1,16 @@
 import { Timer } from "lucide-react";
-import { LAUNCH_ANCHOR_PRICE, LAUNCH_PRICE, SHOW_COUNTDOWN, SHOW_OLD_PRICE, TOPBAR_TIMER_MINUTES, brl2 } from "@/config/offer";
-import { pad, useSessionTimer } from "@/hooks/useCountdown";
-
+import { OLD_PRICE, PROMO_END_ISO, SHOW_COUNTDOWN, SHOW_OLD_PRICE, brl, brl2 } from "@/config/offer";
+import { pad, useCountdown } from "@/hooks/useCountdown";
+import { useOfferPrice } from "@/hooks/useOffer";
 export function TopBar() {
-  const r = useSessionTimer(TOPBAR_TIMER_MINUTES);
-  return (
-    <div className="sticky top-0 z-40 bg-highlight px-3 py-2 text-highlight-foreground shadow-soft">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-sm font-semibold">
-        <span>
-          Oferta de lançamento{" "}
-          {SHOW_OLD_PRICE && <s className="opacity-70">{brl2(LAUNCH_ANCHOR_PRICE)}</s>}{" "}
-          <strong className="font-extrabold">{brl2(LAUNCH_PRICE)}</strong>
-        </span>
-        {SHOW_COUNTDOWN && (
-          <span className="inline-flex items-center gap-1 rounded-md bg-navy px-2 py-0.5 font-mono text-navy-foreground" aria-label="Tempo restante da oferta">
-            <Timer className="size-4" aria-hidden />
-            {r ? `${pad(r.minutes)}:${pad(r.seconds)}` : `${pad(TOPBAR_TIMER_MINUTES)}:00`}
-            <span className="sr-only"> para o fim da oferta</span>
-          </span>
-        )}
-        <span className="hidden sm:inline">para o fim da oferta</span>
-      </div>
+  const r = useCountdown(PROMO_END_ISO);
+  const price = useOfferPrice();
+  const active = !r || r.total > 0;
+  return <div className="top-offer sticky top-0 z-40 bg-highlight text-highlight-foreground">
+    <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-3 gap-y-1 px-3 py-2 text-center text-xs font-semibold sm:text-sm">
+      <span>{active ? "Oferta de lançamento" : "Kit completo"} {SHOW_OLD_PRICE && <s className="opacity-60">{brl(OLD_PRICE)}</s>} <strong>{brl2(price)}</strong></span>
+      {SHOW_COUNTDOWN && active && <span className="inline-flex items-center gap-1.5 rounded bg-navy/10 px-2 py-1 font-mono" aria-label="Tempo restante da oferta"><Timer className="size-3.5" aria-hidden />{r ? `${r.days}d ${pad(r.hours)}:${pad(r.minutes)}:${pad(r.seconds)}` : "até 31/12/2026"}</span>}
+      <span className="hidden text-xs opacity-75 sm:inline">Pagamento único. Sem mensalidade.</span>
     </div>
-  );
+  </div>;
 }

@@ -2,15 +2,14 @@
 export const BRAND_NAME = "Reforma Fácil";
 
 // Preços da caixa da oferta e da barra fixa do celular
-export const PRICE_MAIN = 37;
-export const OLD_PRICE = 97;
+export const PRICE_MAIN = 47;
+export const OLD_PRICE = 197;
 export const PRICE_AFTER_PROMO = 47;
 
 // Preços da barra de topo e do hero (pedido original: "de R$ 197 por R$ 47")
-export const LAUNCH_PRICE = 47;
-export const LAUNCH_ANCHOR_PRICE = 197;
-// Duração do cronômetro da barra de topo, em minutos (reinicia por sessão do navegador)
-export const TOPBAR_TIMER_MINUTES = 15;
+export const LAUNCH_PRICE = PRICE_MAIN;
+export const LAUNCH_ANCHOR_PRICE = OLD_PRICE;
+// Cronômetro usa PROMO_END_ISO em toda a página; não há urgência que reinicia por visitante.
 
 export const PROMO_END_ISO = "2026-12-31T23:59:59-03:00";
 export const GUARANTEE_DAYS = 7;
@@ -19,13 +18,13 @@ export const SALES_COUNT: number | null = null;
 
 // ===== LINKS =====
 // Link do checkout principal (Hotmart, Kiwify, Eduzz...). TROQUE PELO SEU.
-export const CHECKOUT_URL = "https://pay.exemplo.com/reforma-facil";
+export const CHECKOUT_URL = "";
 // Link do WhatsApp de suporte, formato https://wa.me/55DDDNUMERO
-export const WHATSAPP_URL = "https://wa.me/5500000000000";
+export const WHATSAPP_URL = "";
 // E-mail de suporte exibido no rodapé e nas páginas legais
-export const SUPPORT_EMAIL = "suporte@reformafacil.com.br";
+export const SUPPORT_EMAIL = "";
 // Endereço da calculadora online (entregue ao comprador)
-export const APP_URL = "https://app.reformafacil.com.br";
+export const APP_URL = "";
 
 // ===== RASTREAMENTO ===== (deixe "" para desligar)
 // ID do Pixel da Meta (Facebook/Instagram)
@@ -51,3 +50,10 @@ export const UPDATED_AT = "06/12/2026";
 export const brl = (n: number) =>
   n.toLocaleString("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: n % 1 ? 2 : 0 });
 export const brl2 = (n: number) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+// false: sem aviso automático; pixels bloqueados nas regiões de consentimento.
+export const SHOW_CONSENT_BANNER = false;
+
+export function effectivePrice(now: number) {
+  return now >= Date.parse(PROMO_END_ISO) ? PRICE_AFTER_PROMO : PRICE_MAIN;
+}

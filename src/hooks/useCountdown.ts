@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 
 export type Remaining = { total: number; days: number; hours: number; minutes: number; seconds: number };
 
-function split(ms: number): Remaining {
+export function splitRemaining(ms: number): Remaining {
   const t = Math.max(0, ms);
   return {
     total: t,
@@ -18,28 +18,11 @@ export function useCountdown(targetIso: string): Remaining | null {
   const [r, setR] = useState<Remaining | null>(null);
   useEffect(() => {
     const target = new Date(targetIso).getTime();
-    const tick = () => setR(split(target - Date.now()));
+    const tick = () => setR(splitRemaining(target - Date.now()));
     tick();
     const id = window.setInterval(tick, 1000);
     return () => window.clearInterval(id);
   }, [targetIso]);
-  return r;
-}
-
-/** Cronômetro de N minutos que persiste durante a sessão do navegador. */
-export function useSessionTimer(minutes: number, key = "rf_timer_end"): Remaining | null {
-  const [r, setR] = useState<Remaining | null>(null);
-  useEffect(() => {
-    let end = Number(sessionStorage.getItem(key));
-    if (!end || end < Date.now()) {
-      end = Date.now() + minutes * 60000;
-      sessionStorage.setItem(key, String(end));
-    }
-    const tick = () => setR(split(end - Date.now()));
-    tick();
-    const id = window.setInterval(tick, 1000);
-    return () => window.clearInterval(id);
-  }, [minutes, key]);
   return r;
 }
 
