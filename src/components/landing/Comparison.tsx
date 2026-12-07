@@ -25,7 +25,7 @@ export function Comparison() {
       <SectionTitle
         title={
           <>
-            Calculadora <span className="text-down">vs.</span> fazer na mão
+            Kit Completo <span className="text-down">vs.</span> fazer na mão
           </>
         }
         subtitle="Por que uma ferramenta pronta economiza tempo e evita erros."
@@ -92,7 +92,7 @@ export function Comparison() {
         ))}
       </ul>
       <div className="mt-8 text-center">
-        <CtaButton label="Quero a calculadora" location="comparison" />
+        <CtaButton label="Quero o kit completo" location="comparison" />
       </div>
     </Section>
   );

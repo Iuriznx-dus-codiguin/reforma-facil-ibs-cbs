@@ -36,11 +36,11 @@ export function Hero() {
           <Brand />
         </div>
         <p className="font-display text-[11px] font-bold uppercase tracking-[0.25em] text-highlight sm:text-xs">
-          Calculadora Reforma Fácil — IBS e CBS
+          Kit Completo Reforma Tributária 2027 — IBS e CBS
         </p>
         <h1 className="mt-4 text-[1.75rem] font-extrabold leading-[1.15] sm:text-5xl">
           Descubra quanto o <Hl>IBS e a CBS</Hl> vão mudar os impostos da sua empresa na prática com
-          a <Hl>Calculadora Reforma Fácil.</Hl>
+          o <Hl>Kit Completo da Reforma Tributária 2027.</Hl>
         </h1>
         {VIDEO_URL ? (
           <Video />
@@ -50,15 +50,15 @@ export function Hero() {
           </div>
         )}
         <p className="mx-auto mt-8 max-w-2xl text-base text-white/85 sm:text-lg">
-          <strong className="text-highlight">Evite surpresas:</strong> calculadora com diagnóstico
-          automático do impacto do IBS e da CBS.{" "}
+          <strong className="text-highlight">Evite surpresas:</strong> kit completo com calculadora,
+          planilhas, guias e bônus para entender o impacto do IBS e da CBS.{" "}
           <strong className="text-white">
             Resultado imediato, comparativo por regime e o melhor caminho, de forma simples e sem
             complicação.
           </strong>
         </p>
         <div className="mt-7">
-          <CtaButton label="Quero o resultado agora" location="hero" />
+          <CtaButton label="Quero o kit completo" location="hero" />
         </div>
         <ul className="mt-5 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm font-semibold">
           {chips.map((c) => (

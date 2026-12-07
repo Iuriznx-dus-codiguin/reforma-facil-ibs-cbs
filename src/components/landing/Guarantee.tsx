@@ -25,8 +25,8 @@ export function Guarantee() {
           Garantia incondicional de {GUARANTEE_DAYS} dias
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-base text-muted-foreground sm:text-lg">
-          Use a calculadora e os materiais. Se em até {GUARANTEE_DAYS} dias achar que não é para
-          você, devolvemos 100% do valor pelo próprio checkout. Sem perguntas.
+          Use o kit completo. Se em até {GUARANTEE_DAYS} dias achar que não é para você, devolvemos
+          100% do valor pelo próprio checkout. Sem perguntas.
         </p>
         <div className="mt-8">
           <CtaButton label="Quero testar sem riscos" location="guarantee" />

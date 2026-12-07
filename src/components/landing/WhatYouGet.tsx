@@ -21,7 +21,7 @@ export function WhatYouGet() {
       <SectionTitle
         title={
           <>
-            Você terá <Hl>acesso imediato</Hl> a tudo isso:
+            Você terá <Hl>acesso imediato</Hl> ao kit completo:
           </>
         }
       />

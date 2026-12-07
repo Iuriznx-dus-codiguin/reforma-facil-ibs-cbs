@@ -48,7 +48,7 @@ export function useTracking() {
         w.fbq?.("track", "ViewContent", {
           value: PRICE_MAIN,
           currency: "BRL",
-          content_name: "Calculadora Reforma Fácil",
+          content_name: "Kit Completo Reforma Tributária 2027",
         });
         w.gtag?.("event", "view_item", { value: PRICE_MAIN, currency: "BRL" });
         window.removeEventListener("scroll", onScroll);

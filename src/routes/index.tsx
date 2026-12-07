@@ -19,15 +19,15 @@ import { WhatYouGet } from "@/components/landing/WhatYouGet";
 import { BRAND_NAME, PRICE_MAIN } from "@/config/offer";
 import { useTracking } from "@/hooks/useTracking";
 
-const TITLE = "Calculadora IBS e CBS 2026–2033 | Reforma Tributária para sua empresa";
+const TITLE = "Kit Completo Reforma Tributária 2027 | IBS e CBS para sua empresa";
 const DESC =
-  "Descubra se sua empresa vai pagar mais ou menos imposto com a Reforma Tributária. Calculadora, planilhas e bônus em pagamento único.";
+  "Descubra se sua empresa vai pagar mais ou menos imposto com a Reforma Tributária. Kit completo com calculadora, planilhas, guias e bônus em pagamento único.";
 
 const jsonLd = JSON.stringify([
   {
     "@context": "https://schema.org",
     "@type": "Product",
-    name: `Calculadora ${BRAND_NAME} — IBS e CBS`,
+    name: `Kit Completo Reforma Tributária 2027 — IBS e CBS (${BRAND_NAME})`,
     description: DESC,
     offers: {
       "@type": "Offer",
