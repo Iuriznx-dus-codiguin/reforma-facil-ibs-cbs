@@ -1,3 +1,4 @@
+import { Timer } from "lucide-react";
 import { SHOW_COUNTDOWN } from "@/config/offer";
 import { pad } from "@/hooks/useCountdown";
 import { useOfferTimer } from "@/hooks/useOfferTimer";
@@ -12,8 +13,12 @@ export function TopBar() {
       role="timer"
       aria-label="Tempo restante da oferta"
     >
-      <p className="px-3 py-1.5 text-center font-mono text-sm font-extrabold tabular-nums tracking-wider">
-        {expired ? "Última chance de comprar! 00:00" : `${pad(minutes)}:${pad(seconds)}`}
+      <p className="flex items-center justify-center gap-2 px-3 py-1.5 text-center text-xs font-extrabold uppercase tracking-wide sm:text-sm">
+        <Timer className="size-4 shrink-0" aria-hidden />
+        {expired ? <>Última chance de comprar!</> : <>Oferta termina em</>}
+        <span className="font-mono text-sm tabular-nums tracking-wider sm:text-base">
+          {pad(minutes)}:{pad(seconds)}
+        </span>
       </p>
     </div>
   );
