@@ -15,6 +15,8 @@ export const LAUNCH_ANCHOR_PRICE = OLD_PRICE;
 
 export const PROMO_END_ISO = "2026-12-31T23:59:59-03:00";
 export const GUARANTEE_DAYS = 7;
+// Cronômetro da oferta: minutos a partir da primeira visita do navegador (não reinicia ao recarregar)
+export const TIMER_MINUTES = 15;
 export const VAGAS_RESTANTES: number | null = null;
 export const SALES_COUNT: number | null = null;
 

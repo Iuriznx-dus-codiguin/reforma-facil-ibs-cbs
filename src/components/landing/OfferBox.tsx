@@ -10,27 +10,27 @@ import {
 } from "@/config/offer";
 import { useOfferPrice } from "@/hooks/useOffer";
 import { bonuses } from "./BonusStack";
-import { Countdown, UrgencyBadge, useUrgency } from "./Countdown";
+import { Countdown, UrgencyBadge } from "./Countdown";
 import { CtaButton, Section } from "./CtaButton";
 import { ProductCollage } from "./Mockups";
 import { items } from "./WhatYouGet";
 
 export function OfferBox() {
   const price = useOfferPrice();
-  const { active } = useUrgency();
+  const active = Date.now() < Date.parse(PROMO_END_ISO);
   const end = new Date(PROMO_END_ISO).toLocaleDateString("pt-BR", {
     timeZone: "America/Sao_Paulo",
   });
   return (
     <Section id="oferta" tone="navy" className="pt-0 sm:pt-0">
       <div className="mx-auto max-w-lg text-center">
-        {SHOW_COUNTDOWN && active && (
+        {SHOW_COUNTDOWN && (
           <div className="mb-8 space-y-4">
             <UrgencyBadge />
             <p className="font-display text-sm font-extrabold uppercase tracking-[0.2em] text-highlight">
-              A oferta termina em
+              Aproveite o preço de lançamento
             </p>
-            <Countdown light />
+            <Countdown />
           </div>
         )}
         <div className="relative rounded-3xl border-2 border-highlight bg-card p-6 text-left text-card-foreground shadow-cta sm:p-8">

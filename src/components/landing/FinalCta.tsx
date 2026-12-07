@@ -1,20 +1,19 @@
 import { INSTALLMENTS_TEXT, OLD_PRICE, SHOW_COUNTDOWN, SHOW_OLD_PRICE, brl2 } from "@/config/offer";
 import { useOfferPrice } from "@/hooks/useOffer";
-import { Countdown, useUrgency } from "./Countdown";
+import { Countdown } from "./Countdown";
 import { CtaButton, Hl, Section } from "./CtaButton";
 
 export function FinalCta() {
   const price = useOfferPrice();
-  const { active } = useUrgency();
   return (
     <Section tone="deep">
       <div className="mx-auto max-w-2xl text-center">
         <h2 className="text-3xl font-extrabold leading-tight sm:text-5xl">
           A reforma já começou. <Hl>Descubra o seu número hoje.</Hl>
         </h2>
-        {SHOW_COUNTDOWN && active && (
+        {SHOW_COUNTDOWN && (
           <div className="mt-8">
-            <Countdown light />
+            <Countdown />
           </div>
         )}
         <p className="mt-8 text-base text-white/85">

@@ -97,25 +97,25 @@ export function ProductCollage({ className }: { className?: string }) {
     );
   return (
     <div
-      className={cn("relative mx-auto aspect-[16/10] w-full max-w-xl", className)}
+      className={cn("relative mx-auto aspect-[16/11] w-full max-w-xl sm:aspect-[16/10]", className)}
       role="img"
       aria-label="Calculadora Reforma Fácil: planilha, calculadora online, manual e guias"
     >
       <MiniSheet
         variant="grid"
-        className="absolute left-0 top-[8%] w-[30%] -rotate-3 shadow-soft"
+        className="absolute left-0 top-[8%] hidden w-[30%] -rotate-3 shadow-soft sm:block"
       />
       <MiniSheet
         variant="bars"
-        className="absolute right-0 top-[2%] w-[32%] rotate-2 shadow-soft"
+        className="absolute right-0 top-[2%] hidden w-[32%] rotate-2 shadow-soft sm:block"
       />
-      <div className="absolute left-1/2 top-[14%] w-[58%] -translate-x-1/2">
+      <div className="absolute left-1/2 top-[16%] w-[88%] -translate-x-1/2 sm:top-[14%] sm:w-[58%]">
         <div className="rounded-t-xl border-4 border-slate-300 bg-navy-deep p-2 shadow-soft">
           <MiniSheet variant="grid" className="border-0 p-1.5 text-[8px]" />
         </div>
         <div className="mx-auto h-2 w-[108%] -translate-x-[4%] rounded-b-xl bg-slate-300" />
       </div>
-      <div className="absolute bottom-[4%] left-[8%] w-[24%] rounded-md border border-highlight/40 bg-gradient-to-br from-navy to-navy-deep p-2 text-center shadow-soft">
+      <div className="absolute bottom-[4%] left-[8%] hidden w-[24%] sm:block rounded-md border border-highlight/40 bg-gradient-to-br from-navy to-navy-deep p-2 text-center shadow-soft">
         <p className="font-display text-[9px] font-extrabold leading-tight text-white">
           CALCULADORA
           <br />
@@ -125,7 +125,7 @@ export function ProductCollage({ className }: { className?: string }) {
       </div>
       <MiniSheet
         variant="regimes"
-        className="absolute bottom-[2%] right-[4%] w-[26%] rotate-3 shadow-soft"
+        className="absolute bottom-[2%] right-[4%] hidden w-[26%] rotate-3 shadow-soft sm:block"
       />
       <span className="absolute left-1/2 top-0 -translate-x-1/2 rounded-md border border-highlight/50 bg-navy-deep px-2.5 py-1 font-display text-[10px] font-extrabold tracking-wide text-highlight">
         CÁLCULO AUTOMÁTICO

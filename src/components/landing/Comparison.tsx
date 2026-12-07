@@ -30,37 +30,37 @@ export function Comparison() {
         }
         subtitle="Por que uma ferramenta pronta economiza tempo e evita erros."
       />
-      <div className="mx-auto max-w-3xl overflow-x-auto rounded-2xl border border-border bg-card shadow-soft">
-        <table className="w-full min-w-[34rem] border-collapse text-sm sm:text-base">
+      <div className="mx-auto max-w-3xl overflow-hidden rounded-2xl border border-border bg-card shadow-soft">
+        <table className="w-full table-fixed border-collapse text-xs sm:text-base">
           <thead>
             <tr className="text-center font-display text-xs font-bold sm:text-sm">
-              <th scope="col" className="p-4 text-left">
+              <th scope="col" className="w-[38%] p-2 text-left sm:p-4">
                 <span className="sr-only">Recurso</span>
               </th>
-              <th scope="col" className="p-4">
-                Calcular na mão
+              <th scope="col" className="p-2 sm:p-4">
+                Na mão
               </th>
-              <th scope="col" className="p-4">
-                Consultoria avulsa
+              <th scope="col" className="p-2 sm:p-4">
+                Consultoria
               </th>
-              <th scope="col" className="bg-highlight p-4 text-navy">
-                Calculadora Reforma Fácil
+              <th scope="col" className="bg-highlight p-2 text-navy sm:p-4">
+                Reforma Fácil
               </th>
             </tr>
           </thead>
           <tbody>
             {rows.map((r) => (
               <tr key={r} className="border-t border-border">
-                <th scope="row" className="p-4 text-left font-medium">
+                <th scope="row" className="p-2 text-left font-medium sm:p-4">
                   {r}
                 </th>
-                <td className="p-4 text-center">
+                <td className="p-2 text-center sm:p-4">
                   <X className="mx-auto size-5 text-muted-foreground/60" aria-label="Não" />
                 </td>
-                <td className="p-4 text-center">
+                <td className="p-2 text-center sm:p-4">
                   <X className="mx-auto size-5 text-muted-foreground/60" aria-label="Não" />
                 </td>
-                <td className="bg-highlight/15 p-4 text-center">
+                <td className="bg-highlight/15 p-2 text-center sm:p-4">
                   <Check className="mx-auto size-5 text-down" aria-label="Sim" />
                 </td>
               </tr>

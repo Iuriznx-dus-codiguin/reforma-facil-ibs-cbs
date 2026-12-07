@@ -1,63 +1,48 @@
-import { PROMO_END_ISO } from "@/config/offer";
-import { pad, useCountdown } from "@/hooks/useCountdown";
+import { pad } from "@/hooks/useCountdown";
+import { useOfferTimer } from "@/hooks/useOfferTimer";
 import { cn } from "@/lib/utils";
 
-/** Estado da oferta a partir da data fixa PROMO_END_ISO: ativa, e se faltam menos de 24 horas. */
-export function useUrgency() {
-  const r = useCountdown(PROMO_END_ISO);
-  const active = !r || r.total > 0;
-  const lastDay = !!r && r.total > 0 && r.total < 86400000;
-  return { r, active, lastDay };
-}
+export const useUrgency = useOfferTimer;
 
-export function Countdown({ light }: { light?: boolean }) {
-  const { r, active } = useUrgency();
-  if (!active) return null;
-  const parts: [string, number | undefined][] = [
-    ["horas", r ? r.days * 24 + r.hours : undefined],
-    ["min", r?.minutes],
-    ["seg", r?.seconds],
+/** Cronômetro vermelho de 15 minutos. Ao zerar, mantém 00:00 e mostra a mensagem de última chance. */
+export function Countdown({ className }: { className?: string }) {
+  const { minutes, seconds, expired } = useOfferTimer();
+  const parts: [string, number][] = [
+    ["min", minutes],
+    ["seg", seconds],
   ];
-  const withDays = !r || r.days > 0;
-  const list: [string, number | undefined][] = withDays
-    ? [
-        ["dias", r?.days],
-        ["horas", r?.hours],
-        ["min", r?.minutes],
-        ["seg", r?.seconds],
-      ]
-    : parts;
   return (
-    <div
-      className="flex justify-center gap-2.5"
-      role="timer"
-      aria-label="Tempo até o fim da oferta de lançamento"
-    >
-      {list.map(([l, v]) => (
-        <div
-          key={l}
-          className={cn(
-            "min-w-16 rounded-xl border px-2 py-2.5 text-center",
-            light ? "border-highlight/30 bg-white/5" : "border-highlight/30 bg-navy",
-          )}
-        >
-          <span className="block font-display text-2xl font-extrabold text-highlight">
-            {v === undefined ? "--" : pad(v)}
-          </span>
-          <span className="text-[10px] uppercase tracking-widest text-white/70">{l}</span>
-        </div>
-      ))}
+    <div className={cn("space-y-3", className)}>
+      <div className="flex justify-center gap-3" role="timer" aria-label="Tempo restante da oferta">
+        {parts.map(([l, v]) => (
+          <div
+            key={l}
+            className="min-w-20 rounded-xl border-2 border-red-500 bg-red-600 px-3 py-2.5 text-center shadow-soft"
+          >
+            <span className="block font-display text-3xl font-extrabold tabular-nums text-white">
+              {pad(v)}
+            </span>
+            <span className="text-[10px] font-bold uppercase tracking-widest text-white/85">
+              {l}
+            </span>
+          </div>
+        ))}
+      </div>
+      {expired && (
+        <p className="font-display text-base font-extrabold text-red-400" role="alert">
+          Última chance de comprar!
+        </p>
+      )}
     </div>
   );
 }
 
-/** Selo acima da contagem: "última chance" só aparece quando faltam menos de 24 horas. */
+/** Selo vermelho acima do cronômetro. */
 export function UrgencyBadge() {
-  const { active, lastDay } = useUrgency();
-  if (!active) return null;
+  const { expired } = useOfferTimer();
   return (
-    <p className="mx-auto inline-flex items-center gap-2 rounded-full bg-highlight px-5 py-2.5 font-display text-xs font-extrabold uppercase tracking-wide text-navy shadow-cta sm:text-sm">
-      {lastDay ? "Última chance — oferta termina hoje" : "Oferta de lançamento"}
+    <p className="mx-auto inline-flex items-center gap-2 rounded-full bg-red-600 px-5 py-2.5 font-display text-xs font-extrabold uppercase tracking-wide text-white shadow-soft sm:text-sm">
+      {expired ? "Última chance de comprar!" : "Oferta de lançamento"}
     </p>
   );
 }

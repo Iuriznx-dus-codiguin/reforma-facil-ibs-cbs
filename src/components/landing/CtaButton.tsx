@@ -22,7 +22,7 @@ export function CtaButton({
       href={withUtm(href ?? CHECKOUT_URL, utm)}
       onClick={() => trackCheckout(location)}
       className={cn(
-        "cta-pulse inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-cta px-8 py-4 text-center text-base font-extrabold uppercase tracking-wide text-cta-foreground shadow-cta transition hover:brightness-105 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto sm:text-lg",
+        "cta-pulse inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-cta px-6 py-4 text-center text-[0.95rem] font-extrabold uppercase tracking-wide text-cta-foreground shadow-cta transition hover:brightness-105 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto sm:px-8 sm:text-lg",
         className,
       )}
     >
