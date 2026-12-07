@@ -1,44 +1,90 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { TopBar } from "@/components/landing/TopBar";
-import { Hero } from "@/components/landing/Hero";
-import { PainSection } from "@/components/landing/PainSection";
-import { ImpactTable } from "@/components/landing/ImpactTable";
-import { WhatYouGet } from "@/components/landing/WhatYouGet";
 import { BonusStack } from "@/components/landing/BonusStack";
-import { Testimonials } from "@/components/landing/Testimonials";
-import { HowItWorks } from "@/components/landing/HowItWorks";
-import { ForWhom } from "@/components/landing/ForWhom";
-import { OfferBox } from "@/components/landing/OfferBox";
-import { Guarantee } from "@/components/landing/Guarantee";
-import { Credibility } from "@/components/landing/Credibility";
-import { Faq } from "@/components/landing/Faq";
+import { Comparison } from "@/components/landing/Comparison";
+import { DemoSection } from "@/components/landing/DemoSection";
+import { ExplainSection } from "@/components/landing/ExplainSection";
+import { Faq, faqs } from "@/components/landing/Faq";
 import { FinalCta } from "@/components/landing/FinalCta";
-import { StickyCta } from "@/components/landing/StickyCta";
 import { Footer } from "@/components/landing/Footer";
+import { ForWhom } from "@/components/landing/ForWhom";
+import { Guarantee } from "@/components/landing/Guarantee";
+import { Hero } from "@/components/landing/Hero";
+import { HowItWorks } from "@/components/landing/HowItWorks";
+import { NumbersOnScreen } from "@/components/landing/NumbersOnScreen";
+import { OfferBox } from "@/components/landing/OfferBox";
+import { StickyCta } from "@/components/landing/StickyCta";
+import { Testimonials } from "@/components/landing/Testimonials";
+import { TopBar } from "@/components/landing/TopBar";
+import { WhatYouGet } from "@/components/landing/WhatYouGet";
+import { BRAND_NAME, PRICE_MAIN } from "@/config/offer";
 import { useTracking } from "@/hooks/useTracking";
-import { Brand } from "@/components/landing/Brand";
+
+const TITLE = "Calculadora IBS e CBS 2026–2033 | Reforma Tributária para sua empresa";
+const DESC =
+  "Descubra se sua empresa vai pagar mais ou menos imposto com a Reforma Tributária. Calculadora, planilhas e bônus em pagamento único.";
+
+const jsonLd = JSON.stringify([
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: `Calculadora ${BRAND_NAME} — IBS e CBS`,
+    description: DESC,
+    offers: {
+      "@type": "Offer",
+      price: PRICE_MAIN.toFixed(2),
+      priceCurrency: "BRL",
+      availability: "https://schema.org/InStock",
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map(([q, a]) => ({
+      "@type": "Question",
+      name: q,
+      acceptedAnswer: { "@type": "Answer", text: a },
+    })),
+  },
+]);
 
 export const Route = createFileRoute("/")({
-  head: () => ({ meta: [
-    { title: "Kit Completo Reforma Fácil — IBS e CBS" },
-    { name: "description", content: "Veja o impacto da Reforma Tributária na sua empresa de 2026 a 2033. Planilha Excel, calculadora online e guias, em pagamento único." },
-    { property: "og:title", content: "Reforma Fácil — descubra o número da sua empresa" },
-    { property: "og:description", content: "Simule IBS e CBS ano a ano com o kit completo Reforma Fácil." },
-    { property: "og:type", content: "website" },
-    { name: "twitter:card", content: "summary_large_image" },
-  ] }),
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESC },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESC },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    scripts: [{ type: "application/ld+json", children: jsonLd }],
+  }),
   component: Index,
 });
 
 function Index() {
   useTracking();
-  return <>
-    <TopBar />
-    <nav className="brand-nav" aria-label="Navegação principal"><Brand /><span>Planeje hoje. Decida com números.</span><a href="#oferta">Conhecer o kit <span aria-hidden>↗</span></a></nav>
-    <main id="conteudo">
-      <Hero /><PainSection /><ImpactTable /><WhatYouGet /><BonusStack /><Testimonials />
-      <HowItWorks /><ForWhom /><OfferBox /><Guarantee /><Credibility /><Faq /><FinalCta />
-    </main>
-    <StickyCta /><Footer />
-  </>;
+  return (
+    <>
+      <TopBar />
+      <main id="conteudo">
+        <Hero />
+        <NumbersOnScreen />
+        <DemoSection />
+        <ExplainSection />
+        <WhatYouGet />
+        <ForWhom />
+        <Comparison />
+        <BonusStack />
+        <OfferBox />
+        <Guarantee />
+        <HowItWorks />
+        <Testimonials />
+        <Faq />
+        <FinalCta />
+      </main>
+      <StickyCta />
+      <Footer />
+    </>
+  );
 }

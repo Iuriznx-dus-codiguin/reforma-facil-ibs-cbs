@@ -1,28 +1,50 @@
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { GUARANTEE_DAYS, UPDATED_AT } from "@/config/offer";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { GUARANTEE_DAYS } from "@/config/offer";
 import { Section, SectionTitle } from "./CtaButton";
 
-const faqs = [
-  ["Serve para qual regime?", "MEI, Simples Nacional, Lucro Presumido, Lucro Real e autônomo."],
-  ["Preciso saber Excel?", "Não. Você preenche só as células amarelas. E a calculadora online dispensa a planilha."],
-  ["Funciona no celular?", "A calculadora online, sim. A planilha funciona melhor no Excel e também roda no LibreOffice e no Google Sheets."],
-  ["Os números são oficiais?", "São estimativas educativas sobre cenários que ainda dependem do Senado e da regulamentação. Os parâmetros são editáveis e têm fonte."],
-  ["E se as alíquotas mudarem?", `Você edita ou troca o cenário. O kit vem na versão de ${UPDATED_AT}, e o Acesso Vitalício entrega as versões novas automaticamente.`],
-  ["Substitui meu contador?", "Não. Ajuda você a conversar melhor com ele: o guia traz 10 perguntas para levar à reunião."],
-  ["Como recebo?", "Por e-mail, após a confirmação do pagamento, com os arquivos e o código de acesso da calculadora online."],
-  ["Vale para o meu setor?", "São 13 setores pré-configurados, e o módulo A permite misturar tratamentos diferentes."],
+export const faqs: readonly (readonly [string, string])[] = [
+  [
+    "Como recebo o acesso?",
+    "Por e-mail, logo após a confirmação do pagamento, com os arquivos e o código da calculadora online.",
+  ],
+  [
+    "Preciso saber Excel?",
+    "Não. A calculadora online é guiada: você informa regime, setor e faturamento e vê o resultado.",
+  ],
+  [
+    "Serve para o meu regime e setor?",
+    "Serve para MEI, Simples Nacional, Lucro Presumido, Lucro Real e pessoa física, em 13 setores.",
+  ],
+  [
+    "Funciona no celular?",
+    "A calculadora online sim. As planilhas rodam no Excel e no Google Sheets.",
+  ],
   ["Tem mensalidade?", "Não. É pagamento único."],
-  ["E a garantia?", `${GUARANTEE_DAYS} dias, com devolução integral pelo próprio checkout.`],
-] as const;
+  [
+    "E se eu não gostar?",
+    `Você tem ${GUARANTEE_DAYS} dias de garantia e a devolução é integral, pelo próprio checkout.`,
+  ],
+];
 
 export function Faq() {
   return (
-    <Section tone="surface">
+    <Section tone="white">
       <SectionTitle title="Perguntas frequentes" />
-      <Accordion type="single" collapsible className="mx-auto max-w-3xl rounded-2xl bg-card px-5 shadow-soft">
+      <Accordion
+        type="single"
+        collapsible
+        className="mx-auto max-w-3xl rounded-2xl border border-border bg-card px-5 shadow-soft"
+      >
         {faqs.map(([q, a]) => (
           <AccordionItem key={q} value={q}>
-            <AccordionTrigger className="text-left text-base font-semibold">{q}</AccordionTrigger>
+            <AccordionTrigger className="text-left font-display text-base font-bold">
+              {q}
+            </AccordionTrigger>
             <AccordionContent className="text-base text-muted-foreground">{a}</AccordionContent>
           </AccordionItem>
         ))}

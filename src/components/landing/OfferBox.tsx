@@ -1,47 +1,94 @@
-import { Check, Gift } from "lucide-react";
-import { ENABLE_COMBO_PRO, GUARANTEE_DAYS, OLD_PRICE, PRICE_AFTER_PROMO, PRICE_MAIN, PROMO_END_ISO, SHOW_COUNTDOWN, SHOW_OLD_PRICE, SHOW_REFERENCE_VALUES, VAGAS_RESTANTES, brl } from "@/config/offer";
+import { AlertTriangle, Gift, Lock, Check } from "lucide-react";
+import {
+  INSTALLMENTS_TEXT,
+  OLD_PRICE,
+  PROMO_END_ISO,
+  SHOW_COUNTDOWN,
+  SHOW_OLD_PRICE,
+  VAGAS_RESTANTES,
+  brl2,
+} from "@/config/offer";
+import { useOfferPrice } from "@/hooks/useOffer";
 import { bonuses } from "./BonusStack";
-import { Countdown } from "./Countdown";
+import { Countdown, UrgencyBadge } from "./Countdown";
 import { CtaButton, Section } from "./CtaButton";
-
-const main = [
-  { t: "Planilha Calculadora IBS e CBS (Excel)", v: 67 },
-  { t: "Calculadora online", v: 47 },
-  { t: "Manual Simplificado IBS e CBS (PDF)", v: 27 },
-  { t: "Guia Passo a Passo (PDF)", v: 17 },
-];
+import { ProductCollage } from "./Mockups";
+import { items } from "./WhatYouGet";
 
 export function OfferBox() {
-  const all = [...main, ...bonuses.map((b) => ({ t: `Bônus: ${b.t}`, v: b.v }))];
-  const total = all.reduce((s, i) => s + i.v, 0);
-  const end = new Date(PROMO_END_ISO).toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" });
+  const price = useOfferPrice();
+  const active = Date.now() < Date.parse(PROMO_END_ISO);
+  const end = new Date(PROMO_END_ISO).toLocaleDateString("pt-BR", {
+    timeZone: "America/Sao_Paulo",
+  });
   return (
-    <Section id="oferta">
-      <div className="mx-auto max-w-xl rounded-3xl border-4 border-cta bg-card p-6 shadow-cta sm:p-10">
-        <h2 className="text-center text-2xl font-extrabold sm:text-3xl">Kit completo Reforma Fácil</h2>
-        <ul className="mt-6 space-y-3">
-          {all.map((i) => (
-            <li key={i.t} className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-2 text-sm sm:text-base">
-              {i.t.startsWith("Bônus") ? <Gift className="mt-0.5 size-5 text-highlight" aria-hidden /> : <Check className="mt-0.5 size-5 text-down" aria-hidden />}
-              <span className="min-w-0">{i.t}</span>
-              {SHOW_REFERENCE_VALUES && <span className="text-muted-foreground">{brl(i.v)}</span>}
-            </li>
-          ))}
-        </ul>
-        {SHOW_REFERENCE_VALUES && <p className="mt-4 border-t border-border pt-4 text-center text-sm text-muted-foreground">Total em valor de referência: <s>{brl(total)}</s></p>}
-        <div className="mt-6 text-center">
-          <p className="font-display text-lg">{SHOW_OLD_PRICE && <>De <s className="text-muted-foreground">{brl(OLD_PRICE)}</s> por apenas</>}</p>
-          <p className="font-display text-6xl font-extrabold text-down">{brl(PRICE_MAIN)}</p>
-          <p className="font-semibold">pagamento único</p>
-          <p className="mt-2 text-sm text-muted-foreground">Valor de lançamento até {end}; depois {brl(PRICE_AFTER_PROMO)}</p>
-          {VAGAS_RESTANTES !== null && <p className="mt-1 text-sm font-semibold text-up">Restam {VAGAS_RESTANTES} vagas neste valor</p>}
+    <Section id="oferta" tone="navy" className="pt-0 sm:pt-0">
+      <div className="mx-auto max-w-lg text-center">
+        {SHOW_COUNTDOWN && (
+          <div className="mb-8 space-y-4">
+            <UrgencyBadge />
+            <p className="font-display text-sm font-extrabold uppercase tracking-[0.2em] text-highlight">
+              Aproveite o preço de lançamento
+            </p>
+            <Countdown />
+          </div>
+        )}
+        <div className="relative rounded-3xl border-2 border-highlight bg-card p-6 text-left text-card-foreground shadow-cta sm:p-8">
+          <span className="absolute -top-4 left-1/2 -translate-x-1/2 rounded-full bg-highlight px-5 py-1.5 font-display text-xs font-extrabold uppercase text-navy">
+            Oferta especial
+          </span>
+          <ProductCollage className="mb-6 mt-2" />
+          <p className="text-center text-sm font-semibold text-muted-foreground">Você recebe:</p>
+          <ul className="mt-3 divide-y divide-border">
+            {items.map(({ t }) => (
+              <li key={t} className="flex gap-3 py-2.5 text-sm">
+                <Check className="mt-0.5 size-5 shrink-0 text-down" aria-hidden />
+                {t}
+              </li>
+            ))}
+            {bonuses.map((b) => (
+              <li key={b.n} className="flex gap-3 py-2.5 text-sm font-medium">
+                <Gift className="mt-0.5 size-5 shrink-0 text-amber-500" aria-hidden />
+                Bônus #{b.n} — {b.t}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-6 text-center">
+            {SHOW_OLD_PRICE && (
+              <p className="text-sm font-semibold text-muted-foreground">
+                De <s>{brl2(OLD_PRICE)}</s> por
+              </p>
+            )}
+            <p className="font-display text-6xl font-extrabold text-down">{brl2(price)}</p>
+            <p className="mt-1 text-sm font-bold text-down">
+              à vista {INSTALLMENTS_TEXT ? `· ${INSTALLMENTS_TEXT}` : ""}
+            </p>
+            {VAGAS_RESTANTES !== null && (
+              <div className="mt-3">
+                <p className="text-sm font-bold text-red-600">
+                  Restam {VAGAS_RESTANTES} licenças nesta condição
+                </p>
+                <div className="mx-auto mt-1 h-2 w-48 overflow-hidden rounded-full bg-surface">
+                  <div className="h-full w-4/5 rounded-full bg-red-500" />
+                </div>
+              </div>
+            )}
+          </div>
+          <div className="mt-6">
+            <CtaButton label="Quero aproveitar a oferta" location="offer" className="sm:w-full" />
+          </div>
+          <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
+            <Lock className="size-3.5" aria-hidden />
+            Compra 100% segura
+          </p>
+          <p className="mt-4 border-t border-border pt-4 text-center text-xs font-semibold text-muted-foreground">
+            Pagamento seguro · Acesso imediato · Download imediato · Excel e Google Sheets
+          </p>
         </div>
-        {SHOW_COUNTDOWN && <div className="mt-5"><Countdown /></div>}
-        <div className="mt-6"><CtaButton label="QUERO MEU ACESSO AGORA" location="offer" className="sm:w-full" /></div>
-        <p className="mt-3 text-center text-sm text-muted-foreground">Acesso imediato · Compra segura · Garantia de {GUARANTEE_DAYS} dias</p>
-        {ENABLE_COMBO_PRO && (
-          <p className="mt-5 rounded-lg bg-surface p-3 text-xs leading-relaxed text-muted-foreground">
-            Na próxima tela você poderá adicionar, se quiser, o Acesso Vitalício com todas as atualizações futuras (R$ 19,90), o Checklist de Adequação à Reforma Tributária (R$ 9,90) e o Comparador Tributário de Produtos e Serviços (R$ 14,90).
+        {active && (
+          <p className="mt-6 flex items-start justify-center gap-2 rounded-xl border border-white/15 bg-white/5 p-4 text-left text-sm text-white/85">
+            <AlertTriangle className="mt-0.5 size-4 shrink-0 text-highlight" aria-hidden />
+            Oferta de lançamento por tempo limitado, válida até {end}.
           </p>
         )}
       </div>
