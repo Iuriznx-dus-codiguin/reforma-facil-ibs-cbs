@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { GA_ID, PIXEL_ID, PRICE_MAIN } from "@/config/offer";
+import type { CapiEvent } from "@/lib/metaCapi";
 
 type W = Window & {
   fbq?: (...a: unknown[]) => void;
@@ -15,7 +16,54 @@ function load(src: string) {
   document.head.appendChild(s);
 }
 
-/** Carrega Pixel e GA4 quando os IDs estão configurados. */
+const newId = () =>
+  typeof crypto !== "undefined" && "randomUUID" in crypto
+    ? crypto.randomUUID()
+    : `${Date.now()}-${Math.random().toString(36).slice(2, 12)}`;
+
+function cookie(name: string): string | undefined {
+  return document.cookie
+    .split("; ")
+    .find((c) => c.startsWith(`${name}=`))
+    ?.slice(name.length + 1);
+}
+
+/** Cookie _fbc, ou o equivalente montado a partir do fbclid da URL. */
+function readFbc(): string | undefined {
+  const saved = cookie("_fbc");
+  if (saved) return saved;
+  const fbclid = new URLSearchParams(window.location.search).get("fbclid");
+  return fbclid ? `fb.1.${Date.now()}.${fbclid}` : undefined;
+}
+
+/**
+ * Dispara o evento no Pixel (navegador) e na API de Conversões (servidor) com o mesmo
+ * event_id, para a Meta contar uma vez só.
+ */
+function metaEvent(name: CapiEvent, custom?: Record<string, unknown>) {
+  if (!PIXEL_ID) return;
+  const w = window as W;
+  const eventId = newId();
+  w.fbq?.("track", name, custom ?? {}, { eventID: eventId });
+  try {
+    void fetch("/api/meta-capi", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      keepalive: true,
+      body: JSON.stringify({
+        event_name: name,
+        event_id: eventId,
+        event_source_url: window.location.href.slice(0, 500),
+        fbp: cookie("_fbp"),
+        fbc: readFbc(),
+      }),
+    }).catch(() => {});
+  } catch {
+    /* sem rede: o Pixel do navegador já registrou o evento */
+  }
+}
+
+/** Carrega Pixel e GA4 quando os IDs estão configurados e envia o PageView. */
 export function useTracking() {
   useEffect(() => {
     const w = window as W;
@@ -27,7 +75,7 @@ export function useTracking() {
       w._fbq = fbq;
       load("https://connect.facebook.net/en_US/fbevents.js");
       w.fbq("init", PIXEL_ID);
-      w.fbq("track", "PageView");
+      metaEvent("PageView");
     }
     if (GA_ID && !w.gtag) {
       w.dataLayer = w.dataLayer ?? [];
@@ -45,7 +93,7 @@ export function useTracking() {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       if (max > 0 && window.scrollY / max >= 0.5) {
         sent = true;
-        w.fbq?.("track", "ViewContent", {
+        metaEvent("ViewContent", {
           value: PRICE_MAIN,
           currency: "BRL",
           content_name: "Kit Completo Reforma Tributária 2027",
@@ -61,7 +109,7 @@ export function useTracking() {
 
 export function trackCheckout(location: string) {
   const w = window as W;
-  w.fbq?.("track", "InitiateCheckout", { value: PRICE_MAIN, currency: "BRL" });
+  metaEvent("InitiateCheckout", { value: PRICE_MAIN, currency: "BRL" });
   w.gtag?.("event", "begin_checkout", {
     value: PRICE_MAIN,
     currency: "BRL",
@@ -78,6 +126,6 @@ export function trackPurchase() {
     /* sessionStorage indisponível: segue sem a trava */
   }
   const w = window as W;
-  w.fbq?.("track", "Purchase", { value: PRICE_MAIN, currency: "BRL" });
+  metaEvent("Purchase", { value: PRICE_MAIN, currency: "BRL" });
   w.gtag?.("event", "purchase", { value: PRICE_MAIN, currency: "BRL" });
 }
