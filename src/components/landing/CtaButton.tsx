@@ -1,17 +1,28 @@
 import { ArrowRight } from "lucide-react";
+import type { ReactNode } from "react";
 import { CHECKOUT_URL } from "@/config/offer";
 import { useUtm, withUtm } from "@/hooks/useUtm";
 import { trackCheckout } from "@/hooks/useTracking";
 import { cn } from "@/lib/utils";
 
-export function CtaButton({ label, location, className }: { label: string; location: string; className?: string }) {
+export function CtaButton({
+  label,
+  location,
+  className,
+  href,
+}: {
+  label: string;
+  location: string;
+  className?: string;
+  href?: string;
+}) {
   const utm = useUtm();
   return (
     <a
-      href={withUtm(CHECKOUT_URL, utm)}
+      href={withUtm(href ?? CHECKOUT_URL, utm)}
       onClick={() => trackCheckout(location)}
       className={cn(
-        "inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-cta px-6 py-4 text-center text-base font-extrabold tracking-wide text-cta-foreground shadow-cta transition hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-highlight sm:w-auto sm:text-lg",
+        "cta-pulse inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-cta px-8 py-4 text-center text-base font-extrabold uppercase tracking-wide text-cta-foreground shadow-cta transition hover:brightness-105 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto sm:text-lg",
         className,
       )}
     >
@@ -21,20 +32,59 @@ export function CtaButton({ label, location, className }: { label: string; locat
   );
 }
 
-export function Section({ id, tone = "white", children, className }: { id?: string; tone?: "white" | "surface" | "navy"; children: React.ReactNode; className?: string }) {
-  const bg = tone === "navy" ? "bg-navy text-navy-foreground" : tone === "surface" ? "bg-surface" : "bg-background";
+type Tone = "white" | "surface" | "navy" | "deep";
+const tones: Record<Tone, string> = {
+  white: "bg-background",
+  surface: "bg-surface",
+  navy: "bg-navy text-navy-foreground",
+  deep: "bg-navy-deep grid-bg text-navy-foreground",
+};
+
+export function Section({
+  id,
+  tone = "white",
+  children,
+  className,
+}: {
+  id?: string;
+  tone?: Tone;
+  children: ReactNode;
+  className?: string;
+}) {
   return (
-    <section id={id} className={cn(bg, "px-4 py-16 sm:py-24", className)}>
+    <section id={id} className={cn(tones[tone], "px-4 py-14 sm:py-20", className)}>
       <div className="mx-auto max-w-6xl">{children}</div>
     </section>
   );
 }
 
-export function SectionTitle({ title, subtitle, light }: { title: string; subtitle?: string; light?: boolean }) {
+export function SectionTitle({
+  title,
+  subtitle,
+  light,
+}: {
+  title: ReactNode;
+  subtitle?: string;
+  light?: boolean;
+}) {
   return (
     <div className="mx-auto mb-10 max-w-3xl text-center">
       <h2 className="text-2xl font-extrabold leading-tight sm:text-4xl">{title}</h2>
-      {subtitle && <p className={cn("mt-4 text-base sm:text-lg", light ? "text-navy-foreground/80" : "text-muted-foreground")}>{subtitle}</p>}
+      {subtitle && (
+        <p
+          className={cn(
+            "mt-4 text-base sm:text-lg",
+            light ? "text-navy-foreground/80" : "text-muted-foreground",
+          )}
+        >
+          {subtitle}
+        </p>
+      )}
     </div>
   );
+}
+
+/** Palavra de destaque amarela, usada nos títulos das seções escuras. */
+export function Hl({ children }: { children: ReactNode }) {
+  return <span className="text-highlight">{children}</span>;
 }

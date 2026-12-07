@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
-import { BRAND_NAME, CHECKOUT_URL, ENABLE_STICKY_CTA, PRICE_MAIN, brl } from "@/config/offer";
+import { CHECKOUT_URL, ENABLE_STICKY_CTA, brl2 } from "@/config/offer";
+import { useOfferPrice } from "@/hooks/useOffer";
 import { useUtm, withUtm } from "@/hooks/useUtm";
 import { trackCheckout } from "@/hooks/useTracking";
 
 export function StickyCta() {
   const [pastHero, setPastHero] = useState(false);
   const [offerVisible, setOfferVisible] = useState(false);
+  const price = useOfferPrice();
   const utm = useUtm();
   useEffect(() => {
     const hero = document.getElementById("hero");
@@ -23,11 +25,18 @@ export function StickyCta() {
   if (!ENABLE_STICKY_CTA) return null;
   const show = pastHero && !offerVisible;
   return (
-    <div className={`fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 px-4 py-3 shadow-soft backdrop-blur transition-transform md:hidden ${show ? "translate-y-0" : "pointer-events-none translate-y-full"}`} aria-hidden={!show}>
-      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
-        <p className="truncate font-display text-sm font-bold">Calculadora {BRAND_NAME} · {brl(PRICE_MAIN)}</p>
-        <a href={withUtm(CHECKOUT_URL, utm)} tabIndex={show ? 0 : -1} onClick={() => trackCheckout("sticky")} className="rounded-lg bg-cta px-6 py-3 font-extrabold text-cta-foreground shadow-cta">Quero</a>
-      </div>
+    <div
+      className={`fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-navy-deep/95 px-4 py-3 shadow-soft backdrop-blur transition-transform md:hidden ${show ? "translate-y-0" : "pointer-events-none translate-y-full"}`}
+      aria-hidden={!show}
+    >
+      <a
+        href={withUtm(CHECKOUT_URL, utm)}
+        tabIndex={show ? 0 : -1}
+        onClick={() => trackCheckout("sticky")}
+        className="flex min-h-12 w-full items-center justify-center rounded-full bg-cta px-6 py-3 text-center font-extrabold uppercase text-cta-foreground shadow-cta"
+      >
+        Quero por {brl2(price)}
+      </a>
     </div>
   );
 }

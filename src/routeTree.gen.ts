@@ -10,33 +10,128 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ObrigadoRouteImport } from './routes/obrigado'
+import { Route as OfertaClassificacaoRouteImport } from './routes/oferta-classificacao'
+import { Route as OfertaComboRouteImport } from './routes/oferta-combo'
+import { Route as OfertaPlanejamentoRouteImport } from './routes/oferta-planejamento'
+import { Route as OfertaSplitRouteImport } from './routes/oferta-split'
+import { Route as PrivacidadeRouteImport } from './routes/privacidade'
+import { Route as TermosRouteImport } from './routes/termos'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ObrigadoRoute = ObrigadoRouteImport.update({
+  id: '/obrigado',
+  path: '/obrigado',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OfertaClassificacaoRoute = OfertaClassificacaoRouteImport.update({
+  id: '/oferta-classificacao',
+  path: '/oferta-classificacao',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OfertaComboRoute = OfertaComboRouteImport.update({
+  id: '/oferta-combo',
+  path: '/oferta-combo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OfertaPlanejamentoRoute = OfertaPlanejamentoRouteImport.update({
+  id: '/oferta-planejamento',
+  path: '/oferta-planejamento',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OfertaSplitRoute = OfertaSplitRouteImport.update({
+  id: '/oferta-split',
+  path: '/oferta-split',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacidadeRoute = PrivacidadeRouteImport.update({
+  id: '/privacidade',
+  path: '/privacidade',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermosRoute = TermosRouteImport.update({
+  id: '/termos',
+  path: '/termos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/obrigado': typeof ObrigadoRoute
+  '/oferta-classificacao': typeof OfertaClassificacaoRoute
+  '/oferta-combo': typeof OfertaComboRoute
+  '/oferta-planejamento': typeof OfertaPlanejamentoRoute
+  '/oferta-split': typeof OfertaSplitRoute
+  '/privacidade': typeof PrivacidadeRoute
+  '/termos': typeof TermosRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/obrigado': typeof ObrigadoRoute
+  '/oferta-classificacao': typeof OfertaClassificacaoRoute
+  '/oferta-combo': typeof OfertaComboRoute
+  '/oferta-planejamento': typeof OfertaPlanejamentoRoute
+  '/oferta-split': typeof OfertaSplitRoute
+  '/privacidade': typeof PrivacidadeRoute
+  '/termos': typeof TermosRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/obrigado': typeof ObrigadoRoute
+  '/oferta-classificacao': typeof OfertaClassificacaoRoute
+  '/oferta-combo': typeof OfertaComboRoute
+  '/oferta-planejamento': typeof OfertaPlanejamentoRoute
+  '/oferta-split': typeof OfertaSplitRoute
+  '/privacidade': typeof PrivacidadeRoute
+  '/termos': typeof TermosRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/obrigado'
+    | '/oferta-classificacao'
+    | '/oferta-combo'
+    | '/oferta-planejamento'
+    | '/oferta-split'
+    | '/privacidade'
+    | '/termos'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/obrigado'
+    | '/oferta-classificacao'
+    | '/oferta-combo'
+    | '/oferta-planejamento'
+    | '/oferta-split'
+    | '/privacidade'
+    | '/termos'
+  id:
+    | '__root__'
+    | '/'
+    | '/obrigado'
+    | '/oferta-classificacao'
+    | '/oferta-combo'
+    | '/oferta-planejamento'
+    | '/oferta-split'
+    | '/privacidade'
+    | '/termos'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ObrigadoRoute: typeof ObrigadoRoute
+  OfertaClassificacaoRoute: typeof OfertaClassificacaoRoute
+  OfertaComboRoute: typeof OfertaComboRoute
+  OfertaPlanejamentoRoute: typeof OfertaPlanejamentoRoute
+  OfertaSplitRoute: typeof OfertaSplitRoute
+  PrivacidadeRoute: typeof PrivacidadeRoute
+  TermosRoute: typeof TermosRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +143,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/obrigado': {
+      id: '/obrigado'
+      path: '/obrigado'
+      fullPath: '/obrigado'
+      preLoaderRoute: typeof ObrigadoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/oferta-classificacao': {
+      id: '/oferta-classificacao'
+      path: '/oferta-classificacao'
+      fullPath: '/oferta-classificacao'
+      preLoaderRoute: typeof OfertaClassificacaoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/oferta-combo': {
+      id: '/oferta-combo'
+      path: '/oferta-combo'
+      fullPath: '/oferta-combo'
+      preLoaderRoute: typeof OfertaComboRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/oferta-planejamento': {
+      id: '/oferta-planejamento'
+      path: '/oferta-planejamento'
+      fullPath: '/oferta-planejamento'
+      preLoaderRoute: typeof OfertaPlanejamentoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/oferta-split': {
+      id: '/oferta-split'
+      path: '/oferta-split'
+      fullPath: '/oferta-split'
+      preLoaderRoute: typeof OfertaSplitRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacidade': {
+      id: '/privacidade'
+      path: '/privacidade'
+      fullPath: '/privacidade'
+      preLoaderRoute: typeof PrivacidadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/termos': {
+      id: '/termos'
+      path: '/termos'
+      fullPath: '/termos'
+      preLoaderRoute: typeof TermosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ObrigadoRoute: ObrigadoRoute,
+  OfertaClassificacaoRoute: OfertaClassificacaoRoute,
+  OfertaComboRoute: OfertaComboRoute,
+  OfertaPlanejamentoRoute: OfertaPlanejamentoRoute,
+  OfertaSplitRoute: OfertaSplitRoute,
+  PrivacidadeRoute: PrivacidadeRoute,
+  TermosRoute: TermosRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

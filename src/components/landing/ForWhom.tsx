@@ -1,23 +1,39 @@
-import { CheckCircle2, XCircle } from "lucide-react";
 import { Section, SectionTitle } from "./CtaButton";
+import { cn } from "@/lib/utils";
 
-const yes = ["Donos de pequenas e médias empresas", "Contadores e consultores", "Profissionais liberais e autônomos", "Quem precisa rever preço e contrato"];
-const no = ["Quem espera parecer contábil ou jurídico", "Empresas que exigem cálculo auditado", "Quem quer só teoria"];
+const cards = [
+  "Quer saber, na prática, quanto os impostos vão mudar com a Reforma.",
+  "Quer comparar quanto se paga hoje com o novo modelo de IBS e CBS.",
+  "Quer os números na mão para tomar decisões com mais segurança.",
+];
 
 export function ForWhom() {
   return (
-    <Section tone="surface">
-      <SectionTitle title="Para quem é" />
-      <div className="grid gap-5 md:grid-cols-2">
-        <div className="rounded-2xl bg-card p-6 shadow-soft">
-          <h3 className="text-lg font-bold">É para você se é</h3>
-          <ul className="mt-4 space-y-3">{yes.map((y) => <li key={y} className="flex gap-2"><CheckCircle2 className="size-5 shrink-0 text-down" aria-hidden />{y}</li>)}</ul>
-        </div>
-        <div className="rounded-2xl bg-card p-6 shadow-soft">
-          <h3 className="text-lg font-bold">Não é para</h3>
-          <ul className="mt-4 space-y-3">{no.map((y) => <li key={y} className="flex gap-2"><XCircle className="size-5 shrink-0 text-muted-foreground" aria-hidden />{y}</li>)}</ul>
-        </div>
-      </div>
+    <Section>
+      <SectionTitle title={<>A Calculadora Reforma Fácil é para quem:</>} />
+      <ol className="grid gap-4 md:grid-cols-3">
+        {cards.map((c, i) => (
+          <li
+            key={c}
+            className={cn(
+              "rounded-2xl border p-6 shadow-soft",
+              i === 1
+                ? "border-navy bg-navy text-navy-foreground md:-translate-y-2"
+                : "border-border bg-card",
+            )}
+          >
+            <span
+              className={cn(
+                "inline-grid size-9 place-items-center rounded-lg font-display text-sm font-extrabold",
+                i === 1 ? "bg-highlight text-navy" : "bg-surface",
+              )}
+            >
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <p className="mt-4 font-display text-lg font-bold leading-snug">{c}</p>
+          </li>
+        ))}
+      </ol>
     </Section>
   );
 }
