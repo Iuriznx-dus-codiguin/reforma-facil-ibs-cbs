@@ -37,8 +37,8 @@ export const SUPPORT_EMAIL = "";
 export const APP_URL = "";
 
 // ===== RASTREAMENTO ===== (deixe "" para desligar)
-// ID do Pixel da Meta (Facebook/Instagram)
-export const PIXEL_ID = "";
+// ID do Pixel da Meta (Facebook/Instagram). A API de Conversões usa o mesmo ID; o token fica só no servidor (secret META_CAPI_TOKEN).
+export const PIXEL_ID = "2610279949486134";
 // ID do Google Analytics 4 (G-XXXXXXX)
 export const GA_ID = "";
 
