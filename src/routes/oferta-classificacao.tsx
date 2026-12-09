@@ -23,10 +23,10 @@ function Page() {
         "Leve o resultado para a calculadora e simule o efeito no seu faturamento.",
       ]}
       price={UPSELL_PRICES.classificacao}
-      acceptLabel="Sim, quero a Classificação por R$ 26"
-      declineLabel="Não, obrigado. Quero ir para o meu acesso"
+      acceptLabel="Sim, quero a Classificação por R$ 26"
+      declineLabel="Não, obrigado. Prefiro seguir sem ela"
       acceptUrl={UPSELL_CLASSIFICACAO_URL}
-      declineTo="/obrigado"
+      declineTo="/oferta-checklist"
       notice="O enquadramento final depende do NCM, do NBS e da regulamentação; confirme com o seu contador."
     />
   );

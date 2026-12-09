@@ -11,8 +11,10 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ObrigadoRouteImport } from './routes/obrigado'
+import { Route as OfertaChecklistRouteImport } from './routes/oferta-checklist'
 import { Route as OfertaClassificacaoRouteImport } from './routes/oferta-classificacao'
 import { Route as OfertaComboRouteImport } from './routes/oferta-combo'
+import { Route as OfertaComparadorRouteImport } from './routes/oferta-comparador'
 import { Route as OfertaPlanejamentoRouteImport } from './routes/oferta-planejamento'
 import { Route as OfertaSplitRouteImport } from './routes/oferta-split'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
@@ -29,6 +31,11 @@ const ObrigadoRoute = ObrigadoRouteImport.update({
   path: '/obrigado',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OfertaChecklistRoute = OfertaChecklistRouteImport.update({
+  id: '/oferta-checklist',
+  path: '/oferta-checklist',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OfertaClassificacaoRoute = OfertaClassificacaoRouteImport.update({
   id: '/oferta-classificacao',
   path: '/oferta-classificacao',
@@ -37,6 +44,11 @@ const OfertaClassificacaoRoute = OfertaClassificacaoRouteImport.update({
 const OfertaComboRoute = OfertaComboRouteImport.update({
   id: '/oferta-combo',
   path: '/oferta-combo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OfertaComparadorRoute = OfertaComparadorRouteImport.update({
+  id: '/oferta-comparador',
+  path: '/oferta-comparador',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OfertaPlanejamentoRoute = OfertaPlanejamentoRouteImport.update({
@@ -68,8 +80,10 @@ const ApiMetaCapiRoute = ApiMetaCapiRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/obrigado': typeof ObrigadoRoute
+  '/oferta-checklist': typeof OfertaChecklistRoute
   '/oferta-classificacao': typeof OfertaClassificacaoRoute
   '/oferta-combo': typeof OfertaComboRoute
+  '/oferta-comparador': typeof OfertaComparadorRoute
   '/oferta-planejamento': typeof OfertaPlanejamentoRoute
   '/oferta-split': typeof OfertaSplitRoute
   '/privacidade': typeof PrivacidadeRoute
@@ -79,8 +93,10 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/obrigado': typeof ObrigadoRoute
+  '/oferta-checklist': typeof OfertaChecklistRoute
   '/oferta-classificacao': typeof OfertaClassificacaoRoute
   '/oferta-combo': typeof OfertaComboRoute
+  '/oferta-comparador': typeof OfertaComparadorRoute
   '/oferta-planejamento': typeof OfertaPlanejamentoRoute
   '/oferta-split': typeof OfertaSplitRoute
   '/privacidade': typeof PrivacidadeRoute
@@ -91,8 +107,10 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/obrigado': typeof ObrigadoRoute
+  '/oferta-checklist': typeof OfertaChecklistRoute
   '/oferta-classificacao': typeof OfertaClassificacaoRoute
   '/oferta-combo': typeof OfertaComboRoute
+  '/oferta-comparador': typeof OfertaComparadorRoute
   '/oferta-planejamento': typeof OfertaPlanejamentoRoute
   '/oferta-split': typeof OfertaSplitRoute
   '/privacidade': typeof PrivacidadeRoute
@@ -104,8 +122,10 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/obrigado'
+    | '/oferta-checklist'
     | '/oferta-classificacao'
     | '/oferta-combo'
+    | '/oferta-comparador'
     | '/oferta-planejamento'
     | '/oferta-split'
     | '/privacidade'
@@ -115,8 +135,10 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/obrigado'
+    | '/oferta-checklist'
     | '/oferta-classificacao'
     | '/oferta-combo'
+    | '/oferta-comparador'
     | '/oferta-planejamento'
     | '/oferta-split'
     | '/privacidade'
@@ -126,8 +148,10 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/obrigado'
+    | '/oferta-checklist'
     | '/oferta-classificacao'
     | '/oferta-combo'
+    | '/oferta-comparador'
     | '/oferta-planejamento'
     | '/oferta-split'
     | '/privacidade'
@@ -138,8 +162,10 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ObrigadoRoute: typeof ObrigadoRoute
+  OfertaChecklistRoute: typeof OfertaChecklistRoute
   OfertaClassificacaoRoute: typeof OfertaClassificacaoRoute
   OfertaComboRoute: typeof OfertaComboRoute
+  OfertaComparadorRoute: typeof OfertaComparadorRoute
   OfertaPlanejamentoRoute: typeof OfertaPlanejamentoRoute
   OfertaSplitRoute: typeof OfertaSplitRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
@@ -163,6 +189,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ObrigadoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/oferta-checklist': {
+      id: '/oferta-checklist'
+      path: '/oferta-checklist'
+      fullPath: '/oferta-checklist'
+      preLoaderRoute: typeof OfertaChecklistRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/oferta-classificacao': {
       id: '/oferta-classificacao'
       path: '/oferta-classificacao'
@@ -175,6 +208,13 @@ declare module '@tanstack/react-router' {
       path: '/oferta-combo'
       fullPath: '/oferta-combo'
       preLoaderRoute: typeof OfertaComboRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/oferta-comparador': {
+      id: '/oferta-comparador'
+      path: '/oferta-comparador'
+      fullPath: '/oferta-comparador'
+      preLoaderRoute: typeof OfertaComparadorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/oferta-planejamento': {
@@ -218,8 +258,10 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ObrigadoRoute: ObrigadoRoute,
+  OfertaChecklistRoute: OfertaChecklistRoute,
   OfertaClassificacaoRoute: OfertaClassificacaoRoute,
   OfertaComboRoute: OfertaComboRoute,
+  OfertaComparadorRoute: OfertaComparadorRoute,
   OfertaPlanejamentoRoute: OfertaPlanejamentoRoute,
   OfertaSplitRoute: OfertaSplitRoute,
   PrivacidadeRoute: PrivacidadeRoute,

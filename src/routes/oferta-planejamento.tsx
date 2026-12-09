@@ -23,7 +23,7 @@ function Page() {
         "Encargos sobre a folha incluídos onde se aplicam (Presumido, Real e Anexo IV).",
       ]}
       price={UPSELL_PRICES.planejamento}
-      acceptLabel="Sim, quero o Planejamento por R$ 12"
+      acceptLabel="Sim, quero o Planejamento por R$ 12"
       declineLabel="Não, obrigado. Prefiro seguir sem ele"
       acceptUrl={UPSELL_PLANEJAMENTO_URL}
       declineTo="/oferta-classificacao"

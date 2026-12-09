@@ -24,7 +24,7 @@ function Page() {
       ]}
       price={UPSELL_PRICES.combo}
       oldPrice={UPSELL_SEPARATE_TOTAL}
-      acceptLabel="Sim, quero o Combo PRO por R$ 47"
+      acceptLabel="Sim, quero o Combo PRO por R$ 47"
       declineLabel="Não, obrigado. Prefiro ver os módulos separados"
       acceptUrl={UPSELL_COMBO_URL}
       declineTo="/oferta-split"

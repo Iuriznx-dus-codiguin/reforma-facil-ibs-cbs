@@ -13,7 +13,13 @@ export type UpsellProps = {
   acceptLabel: string;
   declineLabel: string;
   acceptUrl: string;
-  declineTo: "/oferta-split" | "/oferta-planejamento" | "/oferta-classificacao" | "/obrigado";
+  declineTo:
+    | "/oferta-split"
+    | "/oferta-planejamento"
+    | "/oferta-classificacao"
+    | "/oferta-checklist"
+    | "/oferta-comparador"
+    | "/obrigado";
   notice: string;
 };
 
