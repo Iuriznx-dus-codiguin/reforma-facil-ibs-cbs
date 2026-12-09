@@ -15,19 +15,19 @@ export const Route = createFileRoute("/oferta-combo")({
 function Page() {
   return (
     <Upsell
-      title="Leve os três módulos avançados por R$ 47 e economize R$ 17"
-      subtitle="O kit mostra o impacto da reforma no seu imposto. O Combo PRO mostra o impacto no seu caixa, no seu regime e na classificação dos seus itens."
+      title="Leve o Combo PRO por R$ 37 e complete o seu kit"
+      subtitle="O kit mostra o impacto da reforma no seu imposto. O Combo PRO ajuda a classificar os seus itens, organizar a adequação da empresa e comparar produto por produto."
       benefits={[
-        "Split Payment: veja quanto de capital de giro o recolhimento na liquidação pode tirar da empresa e quanto custa financiar essa diferença.",
-        "Planejamento Tributário: compare Simples, Presumido, Real e MEI, com folha, Fator R e ranking do regime mais barato.",
         "Classificação Tributária: pesquise o seu produto ou serviço e veja o tratamento, a base legal e o que provar.",
+        "Checklist de Adequação: 54 ações em 9 áreas, com prazo sugerido e painel de progresso.",
+        "Comparador Tributário: compare até 40 produtos e serviços e veja o antes e o depois de cada um.",
       ]}
       price={UPSELL_PRICES.combo}
       oldPrice={UPSELL_SEPARATE_TOTAL}
-      acceptLabel="Sim, quero o Combo PRO por R$ 47"
-      declineLabel="Não, obrigado. Prefiro ver os módulos separados"
+      acceptLabel="Sim, quero o Combo PRO por R$ 37"
+      declineLabel="Não, obrigado. Quero ir para o meu acesso"
       acceptUrl={UPSELL_COMBO_URL}
-      declineTo="/oferta-split"
+      declineTo="/obrigado"
       notice="Conteúdo educativo, sem caráter de consultoria. Não substitui a orientação do seu contador."
     />
   );
