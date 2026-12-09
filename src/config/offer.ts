@@ -42,18 +42,17 @@ export const PIXEL_ID = "2610279949486134";
 // ID do Google Analytics 4 (G-XXXXXXX)
 export const GA_ID = "";
 
-// ===== UPSELLS / ORDER BUMPS ===== (configurados no próprio checkout; links opcionais)
-export const UPSELL_VITALICIO_URL = ""; // Acesso Vitalício, R$ 19,90
-export const UPSELL_CHECKLIST_URL = ""; // Checklist de Adequação, R$ 9,90
-export const UPSELL_COMPARADOR_URL = ""; // Comparador Tributário, R$ 14,90
+// ===== ORDER BUMPS ===== (três bumps na tela de pagamento do checkout; os links são só de referência)
+export const BUMP_VITALICIO_URL = ""; // Acesso Vitalício, R$ 19,90
+export const BUMP_SPLIT_URL = ""; // Simulador de Split Payment, R$ 26
+export const BUMP_PLANEJAMENTO_URL = ""; // Simulador de Planejamento Tributário, R$ 12
+export const BUMP_PRICES = { vitalicio: 19.9, split: 26, planejamento: 12 };
 
-// Links de aceite dos upsells pós-compra (compra com um clique, gerados na plataforma de checkout)
-export const UPSELL_COMBO_URL = ""; // Combo PRO, R$ 47
-export const UPSELL_SPLIT_URL = ""; // Simulador de Split Payment, R$ 26
-export const UPSELL_PLANEJAMENTO_URL = ""; // Simulador de Planejamento Tributário, R$ 12
-export const UPSELL_CLASSIFICACAO_URL = ""; // Classificação Tributária, R$ 26
-export const UPSELL_PRICES = { combo: 47, split: 26, planejamento: 12, classificacao: 26 };
-export const UPSELL_SEPARATE_TOTAL = 64; // soma dos três módulos avulsos (26 + 12 + 26)
+// ===== UPSELL PÓS-COMPRA ===== (único upsell; link de aceite com um clique, gerado na plataforma de checkout)
+// Sequência: /oferta-combo > /obrigado
+export const UPSELL_COMBO_URL = ""; // Combo PRO (Classificação + Checklist + Comparador), R$ 37
+export const UPSELL_PRICES = { combo: 37, classificacao: 26, checklist: 9.9, comparador: 14.9 };
+export const UPSELL_SEPARATE_TOTAL = 50.8; // soma dos três módulos avulsos (26 + 9,90 + 14,90)
 // Planilha principal para baixar na página /obrigado (link da plataforma de entrega)
 export const SPREADSHEET_URL = "";
 
@@ -68,7 +67,7 @@ export const ENABLE_STICKY_CTA = true;
 // Valor de cada bônus, exibido como "Valor: R$ X GRÁTIS". Use os valores que você pratica ao vender o item separado.
 export const BONUS_VALUES = { formador: 97, guia: 47, manual: 37, mapaMental: 47 };
 
-export const UPDATED_AT = "06/12/2026";
+export const UPDATED_AT = "09/12/2026";
 
 export const brl = (n: number) =>
   n.toLocaleString("pt-BR", {
