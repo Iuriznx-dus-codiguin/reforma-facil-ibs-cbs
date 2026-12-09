@@ -70,9 +70,9 @@ function Index() {
       <main id="conteudo">
         <Hero />
         <NumbersOnScreen />
+        <WhatYouGet />
         <DemoSection />
         <ExplainSection />
-        <WhatYouGet />
         <ForWhom />
         <Comparison />
         <BonusStack />
