@@ -5,22 +5,31 @@ import { useUtm, withUtm } from "@/hooks/useUtm";
 import { trackCheckout } from "@/hooks/useTracking";
 import { cn } from "@/lib/utils";
 
+/** Âncora da seção da oferta: para onde vão os botões do meio da página. */
+export const OFFER_ANCHOR = "#oferta";
+
 export function CtaButton({
   label,
   location,
   className,
   href,
+  toCheckout = false,
 }: {
   label: string;
   location: string;
   className?: string;
   href?: string;
+  /** true: abre o checkout. false (padrão): rola até a seção da oferta. */
+  toCheckout?: boolean;
 }) {
   const utm = useUtm();
+  const dest = href ?? (toCheckout ? withUtm(CHECKOUT_URL, utm) : OFFER_ANCHOR);
   return (
     <a
-      href={withUtm(href ?? CHECKOUT_URL, utm)}
-      onClick={() => trackCheckout(location)}
+      href={dest}
+      onClick={() => {
+        if (toCheckout) trackCheckout(location);
+      }}
       className={cn(
         "cta-pulse inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-cta px-6 py-4 text-center text-[0.95rem] font-extrabold uppercase tracking-wide text-cta-foreground shadow-cta transition hover:brightness-105 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto sm:px-8 sm:text-lg",
         className,

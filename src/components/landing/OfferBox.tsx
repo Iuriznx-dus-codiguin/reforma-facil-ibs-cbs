@@ -22,7 +22,7 @@ export function OfferBox() {
     timeZone: "America/Sao_Paulo",
   });
   return (
-    <Section id="oferta" tone="navy" className="pt-0 sm:pt-0">
+    <Section id="oferta" tone="navy" className="scroll-mt-14 pt-0 sm:pt-0">
       <div className="mx-auto max-w-lg text-center">
         {SHOW_COUNTDOWN && <Countdown className="mb-8" />}
         <div className="relative rounded-3xl border-2 border-highlight bg-card p-6 text-left text-card-foreground shadow-cta sm:p-8">
@@ -69,7 +69,12 @@ export function OfferBox() {
             )}
           </div>
           <div className="mt-6">
-            <CtaButton label="Quero aproveitar a oferta" location="offer" className="sm:w-full" />
+            <CtaButton
+              label="Quero aproveitar a oferta"
+              location="offer"
+              toCheckout
+              className="sm:w-full"
+            />
           </div>
           <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
             <Lock className="size-3.5" aria-hidden />
