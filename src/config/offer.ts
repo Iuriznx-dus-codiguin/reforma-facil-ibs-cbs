@@ -27,8 +27,8 @@ export const PRODUCT_IMAGE_URL = "";
 export const VIDEO_URL = "";
 
 // ===== LINKS =====
-// Link do checkout principal (Hotmart, Kiwify, Eduzz...). TROQUE PELO SEU.
-export const CHECKOUT_URL = "";
+// Link do checkout principal (Cakto).
+export const CHECKOUT_URL = "https://pay.cakto.com.br/z82wbhr_1440278";
 // Link do WhatsApp de suporte, formato https://wa.me/55DDDNUMERO
 export const WHATSAPP_URL = "";
 // E-mail de suporte exibido no rodapé e nas páginas legais
