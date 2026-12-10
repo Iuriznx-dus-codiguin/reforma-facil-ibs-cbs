@@ -6,7 +6,7 @@ export const PRICE_MAIN = 47;
 export const OLD_PRICE = 197;
 export const PRICE_AFTER_PROMO = 47;
 // Texto de parcelamento exibido na caixa da oferta. Ajuste ao que o seu checkout calcular.
-export const INSTALLMENTS_TEXT = "ou 6x de R$ 8,82";
+export const INSTALLMENTS_TEXT = "ou 6x de R$ 9,09";
 
 // Preços da barra de topo e do hero (pedido original: "de R$ 197 por R$ 47")
 export const LAUNCH_PRICE = PRICE_MAIN;
