@@ -9,11 +9,10 @@ import {
   brl2,
 } from "@/config/offer";
 import { useOfferPrice } from "@/hooks/useOffer";
-import { bonuses } from "./BonusStack";
 import { Countdown } from "./Countdown";
 import { CtaButton, Section } from "./CtaButton";
 import { ProductCollage } from "./Mockups";
-import { items } from "./WhatYouGet";
+import { kit } from "./WhatYouGet";
 
 export function OfferBox() {
   const price = useOfferPrice();
@@ -34,18 +33,19 @@ export function OfferBox() {
             Você recebe o kit completo:
           </p>
           <ul className="mt-3 divide-y divide-border">
-            {items.map(({ t }) => (
-              <li key={t} className="flex gap-3 py-2.5 text-sm">
-                <Check className="mt-0.5 size-5 shrink-0 text-down" aria-hidden />
-                {t}
-              </li>
-            ))}
-            {bonuses.map((b) => (
-              <li key={b.n} className="flex gap-3 py-2.5 text-sm font-medium">
-                <Gift className="mt-0.5 size-5 shrink-0 text-amber-500" aria-hidden />
-                Bônus #{b.n} — {b.t}
-              </li>
-            ))}
+            {kit.map(({ t, bonus }) =>
+              bonus ? (
+                <li key={t} className="flex gap-3 py-2.5 text-sm font-medium">
+                  <Gift className="mt-0.5 size-5 shrink-0 text-amber-500" aria-hidden />
+                  Bônus #{bonus} — {t}
+                </li>
+              ) : (
+                <li key={t} className="flex gap-3 py-2.5 text-sm">
+                  <Check className="mt-0.5 size-5 shrink-0 text-down" aria-hidden />
+                  {t}
+                </li>
+              ),
+            )}
           </ul>
           <div className="mt-6 text-center">
             {SHOW_OLD_PRICE && (
