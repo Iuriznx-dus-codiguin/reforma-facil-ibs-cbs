@@ -68,8 +68,8 @@ function Index() {
       <TopBar />
       <main id="conteudo">
         <Hero />
-        <NumbersOnScreen />
         <WhatYouGet />
+        <NumbersOnScreen />
         <DemoSection />
         <ExplainSection />
         <ForWhom />
