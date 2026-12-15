@@ -13,25 +13,61 @@ const block = (e: { preventDefault: () => void }) => e.preventDefault();
 
 const noCallout: CSSProperties = { WebkitTouchCallout: "none", WebkitUserSelect: "none" };
 
-/** Vídeo que só baixa e toca quando aparece na tela. */
+/**
+ * Vídeo que começa a baixar pouco antes de aparecer e toca sozinho (sem som) quando entra na tela.
+ * Sem som é a condição dos navegadores para tocar sem clique. Se o navegador ainda assim
+ * bloquear (ex.: modo economia de bateria do iPhone), tenta de novo no primeiro toque na página.
+ */
 function ProtectedVideo({ src, poster }: { src: string; poster: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const v = ref.current;
     if (!v) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce || !("IntersectionObserver" in window)) return;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) {
-          if (!v.src) v.src = src;
-          void v.play().catch(() => {});
-        } else v.pause();
+    v.muted = true;
+    v.defaultMuted = true;
+    v.setAttribute("muted", "");
+    const load = () => {
+      if (!v.getAttribute("src")) {
+        v.preload = "auto";
+        v.src = src;
+        v.load();
+      }
+    };
+    if (!("IntersectionObserver" in window)) {
+      load();
+      void v.play().catch(() => {});
+      return;
+    }
+    let onScreen = false;
+    const retry = () => {
+      if (onScreen) void v.play().catch(() => {});
+    };
+    const play = () => {
+      load();
+      void v.play().catch(() => {
+        document.addEventListener("touchstart", retry, { once: true, passive: true });
+        document.addEventListener("click", retry, { once: true });
+      });
+    };
+    const near = new IntersectionObserver(([e]) => e?.isIntersecting && load(), {
+      rootMargin: "600px 600px",
+    });
+    const seen = new IntersectionObserver(
+      ([e]) => {
+        onScreen = !!e?.isIntersecting;
+        if (onScreen) play();
+        else v.pause();
       },
-      { threshold: 0.35 },
+      { threshold: 0.4 },
     );
-    io.observe(v);
-    return () => io.disconnect();
+    near.observe(v);
+    seen.observe(v);
+    return () => {
+      near.disconnect();
+      seen.disconnect();
+      document.removeEventListener("touchstart", retry);
+      document.removeEventListener("click", retry);
+    };
   }, [src]);
   return (
     <video
