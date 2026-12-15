@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { BonusStack } from "@/components/landing/BonusStack";
 import { Comparison } from "@/components/landing/Comparison";
 import { DemoSection } from "@/components/landing/DemoSection";
 import { ExplainSection } from "@/components/landing/ExplainSection";
@@ -75,7 +74,6 @@ function Index() {
         <ExplainSection />
         <ForWhom />
         <Comparison />
-        <BonusStack />
         <OfferBox />
         <Guarantee />
         <HowItWorks />
