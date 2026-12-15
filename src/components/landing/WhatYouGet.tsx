@@ -15,7 +15,6 @@ import {
 import { BONUS_VALUES, SHOW_BONUS_VALUES, brl } from "@/config/offer";
 import { cn } from "@/lib/utils";
 import { CtaButton, Hl, Section, SectionTitle } from "./CtaButton";
-import { MiniSheet } from "./Mockups";
 import { ProtectedMedia, type Media } from "./ProtectedMedia";
 
 export type KitItem = {
@@ -38,14 +37,11 @@ export const kit: KitItem[] = [
     t: "Planilha Calculadora IBS e CBS",
     d: "Preencha os dados da empresa e veja na hora quanto paga hoje e quanto vai pagar em cada ano da transição.",
     points: [
-      "Carga de hoje comparada com cada ano, de 2026 a 2033",
-      "Resultado automático, é só preencher os campos",
+      "Carga de hoje comparada com cada ano, de 2026 a 2033, tributo por tributo",
+      "Campos para Simples Nacional, MEI, créditos e IPI",
       "Funciona no Excel e no Google Sheets",
     ],
-    media: {
-      kind: "placeholder",
-      render: <MiniSheet variant="grid" className="w-full max-w-md border-0 p-3 text-xs" />,
-    },
+    media: { kind: "image", src: "/kit/planilha-calculadora.webp", ratio: 1100 / 618 },
   },
   {
     Icon: Globe,

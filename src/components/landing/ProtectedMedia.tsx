@@ -2,14 +2,12 @@
 // Os arquivos em /public/kit já saem com resolução reduzida, desfoque leve e marca d'água gravada.
 // Aqui a tela soma mais barreiras: imagem como fundo CSS (sem "Salvar imagem como"), vídeo sem
 // controles nem menu, camada transparente por cima, clique direito, arrastar e seleção bloqueados.
-import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { ShieldCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export type Media =
-  | { kind: "video"; src: string; poster: string }
-  | { kind: "image"; src: string; ratio: number }
-  | { kind: "placeholder"; render: ReactNode };
+  { kind: "video"; src: string; poster: string } | { kind: "image"; src: string; ratio: number };
 
 const block = (e: { preventDefault: () => void }) => e.preventDefault();
 
@@ -94,9 +92,6 @@ export function ProtectedMedia({
             className="absolute inset-0 bg-cover bg-top bg-no-repeat"
             style={{ backgroundImage: `url(${media.src})` }}
           />
-        )}
-        {media.kind === "placeholder" && (
-          <div className="absolute inset-0 grid place-items-center p-4">{media.render}</div>
         )}
         {/* desfoque leve extra e camada que recebe todos os cliques */}
         <div
