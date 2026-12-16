@@ -1,12 +1,17 @@
 import { useEffect } from "react";
 import { GA_ID, PIXEL_ID, PRICE_MAIN } from "@/config/offer";
 import type { CapiEvent } from "@/lib/metaCapi";
+import { canTrack, onConsentChange, readChoice } from "@/lib/consent";
 
+type Pixel = ((...a: unknown[]) => void) & {
+  callMethod?: (...a: unknown[]) => void;
+  queue?: unknown[][];
+};
 type W = Window & {
-  fbq?: (...a: unknown[]) => void;
+  fbq?: Pixel;
   gtag?: (...a: unknown[]) => void;
   dataLayer?: unknown[];
-  _fbq?: unknown;
+  _fbq?: Pixel;
 };
 
 function load(src: string) {
@@ -40,43 +45,73 @@ function readFbc(): string | undefined {
  * Dispara o evento no Pixel (navegador) e na API de Conversões (servidor) com o mesmo
  * event_id, para a Meta contar uma vez só.
  */
-function metaEvent(name: CapiEvent, custom?: Record<string, unknown>) {
-  if (!PIXEL_ID) return;
+/** Uses the same event identity on both transports, never regenerating it for the server. */
+export async function metaEvent(name: CapiEvent, custom?: Record<string, unknown>) {
+  if (!PIXEL_ID || !(await canTrack("advertising"))) return;
+  if (readChoice("advertising") === "denied") return;
   const w = window as W;
+  initializePixel(w);
   const eventId = newId();
   w.fbq?.("track", name, custom ?? {}, { eventID: eventId });
+  // Non-conversion page and content views stay on the browser Pixel.
+  if (name === "PageView" || name === "ViewContent") return;
+  const source = new URL(window.location.href);
+  source.search = "";
+  source.hash = "";
   try {
-    void fetch("/api/meta-capi", {
+    await fetch("/api/meta-capi", {
       method: "POST",
       headers: { "content-type": "application/json" },
       keepalive: true,
       body: JSON.stringify({
         event_name: name,
         event_id: eventId,
-        event_source_url: window.location.href.slice(0, 500),
+        event_source_url: source.href.slice(0, 500),
+        advertising_choice: readChoice("advertising") ?? "regional",
         fbp: cookie("_fbp"),
         fbc: readFbc(),
       }),
-    }).catch(() => {});
+    });
   } catch {
-    /* sem rede: o Pixel do navegador já registrou o evento */
+    /* Browser event remains available when the server cannot be reached. */
   }
+}
+
+export function initializePixel(w: W = window as W) {
+  if (w.fbq) return;
+  const fbq: Pixel = (...args) => {
+    if (fbq.callMethod) fbq.callMethod(...args);
+    else fbq.queue?.push(args);
+  };
+  Object.assign(fbq, { queue: [], loaded: true, version: "2.0", push: fbq });
+  w.fbq = fbq;
+  w._fbq = fbq;
+  load("https://connect.facebook.net/en_US/fbevents.js");
+  fbq("init", PIXEL_ID, {}, { agent: "lovable" });
 }
 
 /** Carrega Pixel e GA4 quando os IDs estão configurados e envia o PageView. */
 export function useTracking() {
   useEffect(() => {
     const w = window as W;
-    if (PIXEL_ID && !w.fbq) {
-      const q: unknown[] = [];
-      const fbq = (...a: unknown[]) => q.push(a);
-      Object.assign(fbq, { queue: q, loaded: true, version: "2.0", push: fbq });
-      w.fbq = fbq;
-      w._fbq = fbq;
-      load("https://connect.facebook.net/en_US/fbevents.js");
-      w.fbq("init", PIXEL_ID);
-      metaEvent("PageView");
-    }
+    let pageViewSent = false;
+    let disposed = false;
+    const syncPixel = async () => {
+      const allowed = await canTrack("advertising");
+      if (disposed) return;
+      if (!allowed) {
+        w.fbq?.("consent", "revoke");
+        return;
+      }
+      initializePixel(w);
+      w.fbq?.("consent", "grant");
+      if (!pageViewSent) {
+        pageViewSent = true;
+        void metaEvent("PageView");
+      }
+    };
+    void syncPixel();
+    const unsubscribe = onConsentChange(() => void syncPixel());
     if (GA_ID && !w.gtag) {
       w.dataLayer = w.dataLayer ?? [];
       w.gtag = (...a: unknown[]) => {
@@ -103,7 +138,11 @@ export function useTracking() {
       }
     };
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      disposed = true;
+      unsubscribe();
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 }
 

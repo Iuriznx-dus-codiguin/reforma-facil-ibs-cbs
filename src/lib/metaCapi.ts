@@ -8,6 +8,7 @@ export type CapiClientBody = {
   event_name: CapiEvent;
   event_id: string;
   event_source_url: string;
+  advertising_choice?: "granted" | "denied" | "regional" | undefined;
   fbp?: string | undefined;
   fbc?: string | undefined;
 };
@@ -36,6 +37,7 @@ export function parseCapiBody(raw: unknown): CapiClientBody | null {
     event_name: name as CapiEvent,
     event_id: b.event_id,
     event_source_url: b.event_source_url,
+    advertising_choice: b.advertising_choice === "granted" || b.advertising_choice === "denied" || b.advertising_choice === "regional" ? b.advertising_choice : undefined,
     fbp,
     fbc,
   };
@@ -66,6 +68,7 @@ export function buildCapiPayload(
   if (body.fbp) user_data.fbp = body.fbp;
   if (body.fbc) user_data.fbc = body.fbc;
   return {
+    partner_agent: "lovable",
     data: [
       {
         event_name: body.event_name,
@@ -79,4 +82,12 @@ export function buildCapiPayload(
     ],
     ...(ctx.testEventCode ? { test_event_code: ctx.testEventCode } : {}),
   };
+}
+
+/** Fail closed when geography is unknown; an explicit refusal always wins. */
+export function permitsCapi(body: CapiClientBody, country: string | null, gpc: string | null) {
+  if (gpc === "1" || body.advertising_choice === "denied") return false;
+  if (body.advertising_choice === "granted") return true;
+  const regions = "AT,BE,BG,HR,CY,CZ,DK,EE,FI,FR,DE,GR,HU,IE,IT,LV,LT,LU,MT,NL,PL,PT,RO,SK,SI,ES,SE,IS,LI,NO,GB,CH,RE,GP,MQ,GF,YT,MF,AX,CA".split(",");
+  return body.advertising_choice === "regional" && !!country && /^[A-Z]{2}$/.test(country) && country !== "XX" && country !== "T1" && !regions.includes(country);
 }

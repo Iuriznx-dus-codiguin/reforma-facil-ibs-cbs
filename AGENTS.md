@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Meta conversion events share one event name and ID across Pixel and CAPI; keep page/content views browser-only to avoid redundant server reporting.
+- Meta server sends use the linked Meta ads connector and require advertising permission; never expose provider credentials or bypass refusals.

@@ -21,7 +21,7 @@ const blocks: [string, string][] = [
   ],
   [
     "Cookies e medição",
-    "Podemos usar o Pixel da Meta e o Google Analytics para medir visitas e conversões, incluindo parâmetros de campanha (UTM) guardados no seu navegador durante a visita. Você pode bloquear cookies nas configurações do navegador.",
+    "Podemos usar o Pixel da Meta e o Google Analytics para medir visitas e conversões, incluindo parâmetros de campanha (UTM) guardados no seu navegador durante a visita. A Meta também pode receber eventos de início de checkout pelo servidor, com identificador do evento, endereço da página sem parâmetros, IP, navegador e cookies da Meta quando permitidos, para medir anúncios e evitar contagens duplicadas. Não enviamos dados do pedido por esse caminho. Recusas e o sinal de privacidade do navegador bloqueiam o envio; onde é exigida autorização e não há uma escolha, não enviamos. Você pode retirar a autorização pelo canal de suporte ou bloquear o rastreamento no navegador.",
   ],
   [
     "A calculadora online",
