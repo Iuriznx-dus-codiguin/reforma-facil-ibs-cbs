@@ -71,7 +71,9 @@ function Index() {
         <WhatYouGet />
         <NumbersOnScreen />
         <DemoSection />
-        <ExplainSection />
+        <div className="hidden md:block">
+          <ExplainSection />
+        </div>
         <ForWhom />
         <Comparison />
         <OfferBox />

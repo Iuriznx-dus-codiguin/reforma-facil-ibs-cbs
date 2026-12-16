@@ -151,13 +151,9 @@ function KitCard({ item, index }: { item: KitItem; index: number }) {
           >
             <Icon className="size-4 lg:size-5" aria-hidden />
           </span>
-          {bonus ? (
+          {bonus && (
             <span className="rounded-full bg-green/15 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wide text-green lg:text-xs">
               Bônus #{bonus}
-            </span>
-          ) : (
-            <span className="rounded-full bg-highlight/15 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wide text-highlight lg:text-xs">
-              Ferramenta principal
             </span>
           )}
         </div>
